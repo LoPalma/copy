@@ -1,0 +1,40 @@
+#!/usr/bin/bash
+# copy - versatile clipboard utility
+VERSION="1.0.0"
+
+show_help() {
+    cat << EOF
+Usage: copy [OPTIONS] [FILE...]
+       <command> | copy
+
+Copy files or stdin to the clipboard.
+
+Options:
+  -v, --version   Show version information
+  -h, --help      Show this help message
+
+Examples:
+  copy file.txt                  # Copy file contents to clipboard
+  copy file1.txt file2.txt       # Copy multiple files to clipboard
+  echo "hello" | copy            # Pipe command output to clipboard
+  cat file.txt | copy            # Same as: copy file.txt
+EOF
+}
+
+case "$1" in
+    -h|--help)
+        show_help
+        exit 0
+        ;;
+    -v|--version)
+        echo "copy version $VERSION"
+	echo "Made with love by Leonardo Palma"
+        exit 0
+        ;;
+esac
+
+if [[ $# -gt 0 ]]; then
+    cat "$@" | xclip -selection clipboard
+else
+    xclip -selection clipboard
+fi
